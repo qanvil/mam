@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Интерактивное изучение экзаменационных вопросов</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Georgia', serif; line-height: 1.6; }
+        .question-card { transition: all 0.3s ease; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .question-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.15); }
+        .level-header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .level-2 { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+        .level-3 { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+        .progress-bar { transition: width 0.3s ease; }
+        .bookmark-active { color: #f59e0b; }
+        .content-section h4 { color: #1f2937; font-weight: 600; margin-top: 1rem; }
+        .content-section ul { padding-left: 1.5rem; }
+        .content-section li { margin-bottom: 0.5rem; }
+        @media print {
+            .no-print { display: none; }
+            .question-content { display: block !important; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+<!-- Header -->
+<div class="bg-white shadow-lg no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center py-6">
+            <div>
+                <h1 class="text-3xl font-bold text-gray-900">Экзаменационные вопросы</h1>
+                <p class="text-gray-600">Международное право и политология</p>
+            </div>
+            <div class="flex items-center space-x-4">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-search text-gray-400"></i>
+                    <input type="text" id="searchInput" placeholder="Поиск по содержанию..." 
+                           class="border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div class="text-center">
+                    <div class="text-sm text-gray-600">Прогресс</div>
+                    <div class="w-24 bg-gray-200 rounded-full h-2 mt-1">
+                        <div id="progressBar" class="progress-bar bg-green-500 h-2 rounded-full" style="width: 0%"></div>
+                    </div>
+                    <div id="progressText" class="text-xs text-gray-500 mt-1">0/15</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Main Content -->
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    
+    <!-- Level 1 -->
+    <div class="mb-12">
+        <div class="level-header text-white p-6 rounded-t-lg">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h2 class="text-2xl font-bold">Первый уровень</h2>
+                    <p class="opacity-90">Базовые понятия и концепции</p>
+                </div>
+                <div class="text-3xl font-bold opacity-75">1</div>
+            </div>
+        </div>
+        
+        <div class="bg-white rounded-b-lg p-6 shadow-lg">
+            
+            <!-- Question 1.1 -->
+            <div class="question-card bg-gray-50 rounded-lg p-6 mb-6">
+                <div class="flex items-start justify-between">
+                    <div class="flex-1">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2 cursor-pointer question-title" onclick="toggleQuestion('q1-1')">
+                            1.1. Феодализм как форма общественного устройства
+                        </h3>
+                    </div>
+                    <div class="flex items-center space-x-2 ml-4">
+                        <button onclick="toggleBookmark('q1-1')" class="bookmark-btn text-gray-400 hover:text-yellow-500">
+                            <i class="far fa-bookmark"></i>
+                        </button>
+                        <button onclick="markAsStudied('q1-1')" class="study-btn text-gray-400 hover:text-green-500">
+                            <i class="far fa-check-circle"></i>
+                        </button>
+                    </div>
+                </div>
+                <div id="q1-1-content" class="question-content mt-4" style="display: block;">
+                    <div class="content-section">
+                        <h4><strong>Определение:</strong></h4>
+                        <p>Феодализм – это тип общественно-экономической формации и социально-политического устройства, основанный на <strong>сеньориально-вассальных отношениях</strong>, <strong>натуральном хозяйстве</strong> и <strong>условном землевладении</strong> (феоде/лене).</p>
+                        
+                        <h4><strong>Основные признаки:</strong></h4>
+                        <ul class="list-disc">
+                            <li><strong>Господство крупной земельной собственности:</strong> Земля – главное средство производства и источник власти.</li>
+                            <li><strong>Сословная иерархия:</strong> Четкое деление общества на сословия (сеньоры, вассалы разных уровней, зависимые крестьяне), связанные личными узами верности и обязанностей.</li>
+                            <li><strong>Условный характер землевладения:</strong> Право владения землей (феодом) обусловлено несением службы сеньору.</li>
+                            <li><strong>Преобладание натурального хозяйства:</strong> Экономика ориентирована на самообеспечение вотчины (поместья).</li>
+                            <li><strong>Фрагментарность политической власти:</strong> Суверенитет рассредоточен между королем и крупными феодалами.</li>
+                        </ul>
+                        
+                        <h4><strong>Критические аспекты:</strong></h4>
+                        <p>В современной науке ведутся дискуссии о универсальности модели феодализма, о соотношении экономических и правовых факторов в его генезисе и развитии.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 1.2 -->
+            <div class="question-card bg-gray-50 rounded-lg p-6 mb-6">
+                <div class="flex items-start justify-between">
+                    <div class="flex-1">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2 cursor-pointer question-title" onclick="toggleQuestion('q1-2')">
+                            1.2. Капитализм и его основные признаки
+                        </h3>
+                    </div>
+                    <div class="flex items-center space-x-2 ml-4">
+                        <button onclick="toggleBookmark('q1-2')" class="bookmark-btn text-gray-400 hover:text-yellow-500">
+                            <i class="far fa-bookmark"></i>
+                        </button>
+                        <button onclick="markAsStudied('q1-2')" class="study-btn text-gray-400 hover:text-green-500">
+                            <i class="far fa-check-circle"></i>
+                        </button>
+                    </div>
+                </div>
+                <div id="q1-2-content" class="question-content mt-4" style="display: block;">
+                    <div class="content-section">
+                        <h4><strong>Определение:</strong></h4>
+                        <p>Капитализм – это <strong>экономическая система</strong> и тип общественного устройства, основанный на <strong>частной собственности</strong> на средства производства, <strong>свободном предпринимательстве</strong>, <strong>рыночной конкуренции</strong> и <strong>цели получения прибыли</strong>.</p>
+                        
+                        <h4><strong>Основные признаки:</strong></h4>
+                        <ul class="list-disc">
+                            <li><strong>Частная собственность на средства производства:</strong> Фабрики, заводы, земля, ресурсы принадлежат частным лицам или корпорациям.</li>
+                            <li><strong>Рыночная экономика:</strong> Распределение ресурсов и товаров определяется спросом и предложением на рынке.</li>
+                            <li><strong>Свобода предпринимательства:</strong> Индивидуумы и компании свободны в выборе сферы деятельности.</li>
+                            <li><strong>Конкуренция:</strong> Соперничество между производителями как двигатель развития и регулятор цен.</li>
+                            <li><strong>Наемный труд:</strong> Основная масса населения продает свою рабочую силу собственникам капитала.</li>
+                            <li><strong>Стремление к прибыли:</strong> Максимизация дохода – главный мотив экономической деятельности.</li>
+                        </ul>
+                        
+                        <h4><strong>Критические аспекты:</strong></h4>
+                        <p>Существуют различные модели капитализма (либеральная, социально-ориентированная), дискуссии о роли государства в регулировании рынка, о социальном неравенстве и влиянии на экологию.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 1.3 -->
+            <div class="question-card bg-gray-50 rounded-lg p-6 mb-6">
+                <div class="flex items-start justify-between">
+                    <div class="flex-1">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2 cursor-pointer question-title" onclick="toggleQuestion('q1-3')">
+                            1.3. Коммунизм как идеология и общественный строй
+                        </h3>
+                    </div>
+                    <div class="flex items-center space-x-2 ml-4">
+                        <button onclick="toggleBookmark('q1-3')" class="bookmark-btn text-gray-400 hover:text-yellow-500">
+                            <i class="far fa-bookmark"></i>
+                        </button>
+                        <button onclick="markAsStudied('q1-3')" class="study-btn text-gray-400 hover:text-green-500">
+                            <i class="far fa-check-circle"></i>
+                        </button>
+                    </div>
+                </div>
+                <div id="q1-3-content" class="question-content mt-4" style="display: block;">
+                    <div class="content-section">
+                        <h4><strong>Определение:</strong></h4>
+                        <p><em>Как идеология:</em> Коммунизм – это <strong>социально-политическая доктрина</strong>, основывающаяся на идеях <strong>общественной собственности</strong> на средства производства, <strong>отсутствии классов</strong>, <strong>социального равенства</strong> и <strong>распределения благ по потребностям</strong>.</p>
+                        
+                        <h4><strong>Основные черты (идеальные):</strong></h4>
+                        <ul class="list-disc">
+                            <li><strong>Общественная собственность:</strong> Отсутствие частной собственности на средства производства.</li>
+                            <li><strong>Бесклассовое общество:</strong> Отсутствие эксплуатации и социальных противоречий.</li>
+                            <li><strong>Отсутствие государства:</strong> Управление обществом на основе самоуправления.</li>
+                            <li><strong>Принцип распределения:</strong> "От каждого по способностям, каждому по потребностям".</li>
+                        </ul>
+                        
+                        <h4><strong>Реализация в XX веке:</strong></h4>
+                        <p>Попытки построения в СССР и других странах привели к созданию <strong>тоталитарных или авторитарных режимов</strong> с господством государственной собственности, однопартийной системой, централизованным плановым хозяйством.</p>
+                        
+                        <h4><strong>Критические аспекты:</strong></h4>
+                        <p>Коммунизм остается в значительной степени утопической теорией. Критика касается нереалистичности его постулатов, исторических примеров тоталитарных перерождений, подавления инициативы в условиях плановой экономики.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 1.4 -->
+            <div class="question-card bg-gray-50 rounded-lg p-6 mb-6">
+                <div class="flex items-start justify-between">
+                    <div class="flex-1">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2 cursor-pointer question-title" onclick="toggleQuestion('q1-4')">
+                            1.4. Организация Объединенных Наций: цели, структура и значение
+                        </h3>
+                    </div>
+                    <div class="flex items-center space-x-2 ml-4">
+                        <button onclick="toggleBookmark('q1-4')" class="bookmark-btn text-gray-400 hover:text-yellow-500">
+                            <i class="far fa-bookmark"></i>
+                        </button>
+                        <button onclick="markAsStudied('q1-4')" class="study-btn text-gray-400 hover:text-green-500">
+                            <i class="far fa-check-circle"></i>
+                        </button>
+                    </div>
+                </div>
+                <div id="q1-4-content" class="question-content mt-4" style="display: block;">
+                    <div class="content-section">
+                        <h4><strong>Цели (Устав ООН, Ст. 1):</strong></h4>
+                        <ul class="list-disc">
+                            <li>Поддерживать <strong>международный мир и безопасность</strong></li>
+                            <li>Развивать <strong>дружественные отношения</strong> между нациями</li>
+                            <li>Осуществлять <strong>международное сотрудничество</strong> в разрешении проблем</li>
+                            <li>Быть <strong>центром для согласования действий</strong> наций</li>
+                        </ul>
+                        
+                        <h4><strong>Структура (Главные органы):</strong></h4>
+                        <ul class="list-disc">
+                            <li><strong>Генеральная Ассамблея (ГА):</strong> Главный совещательный орган, представлены все государства-члены</li>
+                            <li><strong>Совет Безопасности (СБ):</strong> Главная ответственность за мир и безопасность. 5 постоянных членов с правом вето + 10 непостоянных</li>
+                            <li><strong>Экономический и Социальный Совет (ЭКОСОС):</strong> Координирует экономическую и социальную деятельность</li>
+                            <li><strong>Секретариат:</strong> Международный персонал во главе с Генеральным секретарем</li>
+                            <li><strong>Международный Суд (МС):</strong> Главный судебный орган ООН</li>
+                        </ul>
+                        
+                        <h4><strong>Значение:</strong></h4>
+                        <ul class="list-disc">
+                            <li><strong>Универсальная платформа для диалога</strong></li>
+                            <li><strong>Развитие международного права</strong></li>
+                            <li><strong>Поддержание мира и безопасности</strong></li>
+                            <li><strong>Координация глобальных усилий</strong></li>
+                        </ul>
+                        
+                        <h4><strong>Критические аспекты:</strong></h4>
+                        <p>Ограниченность полномочий СБ из-за права вето, несовершенство механизмов принуждения к миру, финансовая зависимость от взносов членов, проблема репрезентативности.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 1.5 -->
+            <div class="question-card bg-gray-50 rounded-lg p-6 mb-6">
+                <div class="flex items-start justify-between">
+                    <div class="flex-1">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2 cursor-pointer question-title" onclick="toggleQuestion('q1-5')">
+                            1.5. Международное признание СССР после Великой Октябрьской Социалистической Революции
+                        </h3>
+                    </div>
+                    <div class="flex items-center space-x-2 ml-4">
+                        <button onclick="toggleBookmark('q1-5')" class="bookmark-btn text-gray-400 hover:text-yellow-500">
+                            <i class="far fa-bookmark"></i>
+                        </button>
+                        <button onclick="markAsStudied('q1-5')" class="study-btn text-gray-400 hover:text-green-500">
+                            <i class="far fa-check-circle"></i>
+                        </button>
+                    </div>
+                </div>
+                <div id="q1-5-content" class="question-content mt-4" style="display: block;">
+                    <div class="content-section">
+                        <h4><strong>Исходная ситуация:</strong></h4>
+                        <p>После революции 1917 г. и отказа от царских долгов большинство стран мира <strong>не признали</strong> новое советское правительство. СССР находился в <strong>дипломатической изоляции</strong>.</p>
+                        
+                        <h4><strong>Прорыв де-факто:</strong></h4>
+                        <p><strong>Рапалльский договор 1922 г. с Германией</strong> – первое крупное международное соглашение, означавшее признание де-факто и установление экономических и дипломатических отношений.</p>
+                        
+                        <h4><strong>Волна признаний де-юре:</strong></h4>
+                        <ul class="list-disc">
+                            <li><strong>1924 г. ("Год признаний"):</strong> Великобритания (первая из великих держав де-юре), Италия, Норвегия, Австрия, Греция, Швеция, Китай, Дания, Мексика, Франция</li>
+                            <li><strong>1933 г.:</strong> Признание со стороны США (последней из великих держав) при президенте Ф. Рузвельте</li>
+                        </ul>
+                        
+                        <h4><strong>Причины признания:</strong></h4>
+                        <ul class="list-disc">
+                            <li><strong>Экономические интересы:</strong> Потребность в рынках сбыта и источниках сырья из СССР</li>
+                            <li><strong>Политический реализм:</strong> Осознание устойчивости советской власти</li>
+                            <li><strong>Международная обстановка:</strong> Угроза фашизма заставляла искать союзников</li>
+                        </ul>
+                        
+                        <h4><strong>Значение:</strong></h4>
+                        <p>Преодоление изоляции позволило СССР стать полноправным участником международных отношений и играть более активную роль в мировой политике, включая вступление в Лигу Наций в 1934 г.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Level 2 -->
+    <div class="mb-12">
+        <div class="level-2 text-white p-6 rounded-t-lg">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h2 class="text-2xl font-bold">Второй уровень</h2>
+                    <p class="opacity-90">Углубленный анализ и связи</p>
+                </div>
+                <div class="text-3xl font-bold opacity-75">2</div>
+            </div>
+        </div>
+        
+        <div class="bg-white rounded-b-lg p-6 shadow-lg">
+            
+            <!-- Question 2.1 -->
+            <div class="question-card bg-gray-50 rounded-lg p-6 mb-6">
+                <div class="flex items-start justify-between">
+                    <div class="flex-1">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2 cursor-pointer question-title" onclick="toggleQuestion('q2-1')">
+                            2.1. Россия как государство-основатель Организации Объединенных Наций
+                        </h3>
+                    </div>
+                    <div class="flex items-center space-x-2 ml-4">
+                        <button onclick="toggleBookmark('q2-1')" class="bookmark-btn text-gray-400 hover:text-yellow-500">
+                            <i class="far fa-bookmark"></i>
+                        </button>
+                        <button onclick="markAsStudied('q2-1')" class="study-btn text-gray-400 hover:text-green-500">
+                            <i class="far fa-check-circle"></i>
+                        </button>
+                    </div>
+                </div>
+                <div id="q2-1-content" class="question-content mt-4" style="display: block;">
+                    <div class="content-section">
+                        <h4><strong>Юридический статус:</strong></h4>
+                        <p>Российская Федерация является <strong>правопреемником СССР</strong> в отношении членства в ООН, включая постоянное членство в Совете Безопасности и право вето. Это подтверждено международным сообществом (письмо Генсекретаря ООН от 24.12.1991 г.).</p>
+                        
+                        <h4><strong>Историческая роль СССР-основателя:</strong></h4>
+                        <ul class="list-disc">
+                            <li><strong>Активный участник создания:</strong> СССР был одной из ведущих держав антигитлеровской коалиции и ключевым участником конференций в Думбартон-Окс (1944) и Сан-Франциско (1945)</li>
+                            <li><strong>Инициативы и влияние:</strong> Советская делегация внесла существенный вклад в разработку структуры ООН, особенно в усиление роли СБ и принципа единогласия постоянных членов</li>
+                            <li><strong>Подписание Устава:</strong> СССР подписал Устав ООН 26 июня 1945 г. в Сан-Франциско и ратифицировал его 20 августа 1945 г.</li>
+                        </ul>
+                        
+                        <h4><strong>Роль России в ООН:</strong></h4>
+                        <ul class="list-disc">
+                            <li><strong>Постоянный член СБ:</strong> Обладает правом вето, что позволяет блокировать любые существенные решения СБ</li>
+                            <li><strong>Ключевой игрок:</strong> Остается одной из наиболее влиятельных держав в рамках ООН</li>
+                            <li><strong>Участие в миротворчестве:</strong> Вносит вклад в финансирование операций ООН по поддержанию мира</li>
+                        </ul>
+                        
+                        <h4><strong>Критические аспекты:</strong></h4>
+                        <p>Роль РФ в ООН является предметом острых дискуссий, особенно в контексте использования права вето для защиты своих интересов и действий, противоречащих Уставу ООН, что подрывает авторитет организации.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 2.2 -->
+            <div class="question-card bg-gray-50 rounded-lg p-6 mb-6">
+                <div class="flex items-start justify-between">
+                    <div class="flex-1">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2 cursor-pointer question-title" onclick="toggleQuestion('q2-2')">
+                            2.2. Противостояние СССР и США в период холодной войны
+                        </h3>
+                    </div>
+                    <div class="flex items-center space-x-2 ml-4">
+                        <button onclick="toggleBookmark('q2-2')" class="bookmark-btn text-gray-400 hover:text-yellow-500">
+                            <i class="far fa-bookmark"></i>
+                        </button>
+                        <button onclick="markAsStudied('q2-2')" class="study-btn text-gray-400 hover:text-green-500">
+                            <i class="far fa-check-circle"></i>
+                        </button>
+                    </div>
+                </div>
+                <div id="q2-2-content" class="question-content mt-4" style="display: block;">
+                    <div class="content-section">
+                        <h4><strong>Суть и хронология:</strong></h4>
+                        <p>Глобальное политическое, экономическое, идеологическое и военное противостояние между двумя сверхдержавами – <strong>СССР (и соцлагерем)</strong> и <strong>США (и Западным блоком)</strong> после Второй мировой войны (примерно 1946/47 - 1991 гг.).</p>
+                        
+                        <h4><strong>Основные характеристики:</strong></h4>
+                        <ul class="list-disc">
+                            <li><strong>Биполярность мира</strong></li>
+                            <li><strong>Гонка вооружений</strong> (особенно ядерных)</li>
+                            <li><strong>Идеологическая конфронтация</strong> (капитализм vs социализм)</li>
+                            <li>Создание военно-политических блоков (<strong>НАТО</strong> и <strong>ОВД</strong>)</li>
+                            <li><strong>Прокси-войны</strong> (Корея, Вьетнам, Афганистан)</li>
+                        </ul>
+                        
+                        <h4><strong>Ключевые аспекты:</strong></h4>
+                        <ul class="list-disc">
+                            <li><strong>Идеологический:</strong> Борьба двух систем, пропаганда, культурное противостояние</li>
+                            <li><strong>Военно-стратегический:</strong> Доктрина "гарантированного взаимного уничтожения" (MAD), кризисы (Берлинские, Карибский 1962 г.)</li>
+                            <li><strong>Экономический:</strong> Соревнование экономических моделей, эмбарго, технологическое противостояние</li>
+                            <li><strong>Геополитический:</strong> Борьба за сферы влияния по всему миру</li>
+                        </ul>
+                        
+                        <h4><strong>Роль ООН:</strong></h4>
+                        <p>ООН часто становилась <strong>ареной пропагандистской борьбы</strong> и <strong>блокирования инициатив</strong> (вето в СБ). Тем не менее, она оставалась важным <strong>каналом для диалога</strong> и <strong>форумом для управления кризисами</strong>.</p>
+                        
+                        <h4><strong>Значение для международного права:</strong></h4>
+                        <ul class="list-disc">
+                            <li>Развитие <strong>права международной безопасности</strong></li>
+                            <li>Закрепление принципа <strong>запрещения применения силы</strong></li>
+                            <li>Развитие <strong>права прав человека</strong></li>
+                            <li>Появление концепции <strong>мирного сосуществования</strong></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 2.3 -->
+            <div class="question-card bg-gray-50 rounded-lg p-6 mb-6">
+                <div class="flex items-start justify-between">
+                    <div class="flex-1">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2 cursor-pointer question-title" onclick="toggleQuestion('q2-3')">
+                            2.3. Демократические реформы в СССР в конце 1980-х годов ("Перестройка")
+                        </h3>
+                    </div>
+                    <div class="flex items-center space-x-2 ml-4">
+                        <button onclick="toggleBookmark('q2-3')" class="bookmark-btn text-gray-400 hover:text-yellow-500">
+                            <i class="far fa-bookmark"></i>
+                        </button>
+                        <button onclick="markAsStudied('q2-3')" class="study-btn text-gray-400 hover:text-green-500">
+                            <i class="far fa-check-circle"></i>
+                        </button>
+                    </div>
+                </div>
+                <div id="q2-3-content" class="question-content mt-4" style="display: block;">
+                    <div class="content-section">
+                        <h4><strong>Суть и цели:</strong></h4>
+                        <p>Политика <strong>"перестройки"</strong> и <strong>"гласности"</strong>, инициированная М.С. Горбачевым с 1985 г. Цели: <strong>модернизация</strong> социалистической системы, <strong>преодоление застоя</strong> в экономике и обществе, <strong>демократизация</strong> политической системы без смены основ строя.</p>
+                        
+                        <h4><strong>Ключевые демократические реформы:</strong></h4>
+                        <ul class="list-disc">
+                            <li><strong>Гласность:</strong> Ослабление цензуры, свобода слова, публичное обсуждение ранее запретных тем, расцвет СМИ</li>
+                            <li><strong>Политическая реформа:</strong>
+                                <ul class="list-disc ml-4 mt-2">
+                                    <li><strong>Съезд народных депутатов СССР (1989):</strong> Новый высший орган власти, частично избираемый на альтернативной основе</li>
+                                    <li><strong>Отмена 6-й статьи Конституции СССР (1990):</strong> Ликвидация монополии КПСС на власть, легализация многопартийности</li>
+                                    <li><strong>Учреждение поста Президента СССР (1990)</strong></li>
+                                </ul>
+                            </li>
+                            <li><strong>Реформа государственного устройства:</strong> Попытки преобразования СССР в союз суверенных государств</li>
+                            <li><strong>Правовые реформы:</strong> Принятие важных законов, попытки установить верховенство закона</li>
+                        </ul>
+                        
+                        <h4><strong>Последствия:</strong></h4>
+                        <ul class="list-disc">
+                            <li><strong>Пробуждение гражданского общества</strong></li>
+                            <li><strong>Эрозия власти КПСС</strong></li>
+                            <li><strong>Усиление национализма и сепаратизма</strong></li>
+                            <li><strong>Углубление экономического кризиса</strong></li>
+                            <li><strong>Распад СССР (1991)</strong></li>
+                        </ul>
+                        
+                        <h4><strong>Критические аспекты:</strong></h4>
+                        <p>Оценка "перестройки" неоднозначна. Была ли она попыткой спасти социализм или неосознанно запустила процесс его крушения? Успех демократизации vs провал в экономике и управлении.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 2.4 -->
+            <div class="question-card bg-gray-50 rounded-lg p-6 mb-6">
+                <div class="flex items-start justify-between">
+                    <div class="flex-1">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2 cursor-pointer question-title" onclick="toggleQuestion('q2-4')">
+                            2.4. Роль ООН в формировании современного международного права
+                        </h3>
+                    </div>
+                    <div class="flex items-center space-x-2 ml-4">
+                        <button onclick="toggleBookmark('q2-4')" class="bookmark-btn text-gray-400 hover:text-yellow-500">
+                            <i class="far fa-bookmark"></i>
+                        </button>
+                        <button onclick="markAsStudied('q2-4')" class="study-btn text-gray-400 hover:text-green-500">
+                            <i class="far fa-check-circle"></i>
+                        </button>
+                    </div>
+                </div>
+                <div id="q2-4-content" class="question-content mt-4" style="display: block;">
+                    <div class="content-section">
+                        <h4><strong>ООН как главный форум кодификации и развития МП:</strong></h4>
+                        <ul class="list-disc">
+                            <li><strong>Устав ООН:</strong> Основополагающий документ современного МП, закрепивший ключевые принципы (суверенное равенство, неприменение силы, мирное разрешение споров, невмешательство, сотрудничество, самоопределение народов)</li>
+                            <li><strong>Генеральная Ассамблея:</strong> Инициирует разработку конвенций, принимает универсальные конвенции по правам человека, праву международных договоров, морскому праву</li>
+                            <li><strong>Комиссия международного права (КМП):</strong> Главная задача – кодификация и прогрессивное развитие МП</li>
+                            <li><strong>Международный Суд:</strong> Его решения и консультативные заключения являются авторитетным толкованием норм МП</li>
+                        </ul>
+                        
+                        <h4><strong>Ключевые области влияния ООН:</strong></h4>
+                        <ul class="list-disc">
+                            <li>Права человека (система договоров и контрольных органов)</li>
+                            <li>Право международной безопасности (запрет агрессии, разоружение, санкции)</li>
+                            <li>Право международных организаций</li>
+                            <li>Международное гуманитарное право</li>
+                            <li>Международное экономическое право</li>
+                            <li>Международное экологическое право</li>
+                            <li>Право морей</li>
+                        </ul>
+                        
+                        <h4><strong>Важнейшие документы, принятые под эгидой ООН:</strong></h4>
+                        <ul class="list-disc">
+                            <li>Всеобщая декларация прав человека (1948)</li>
+                            <li>Международные пакты о правах человека (1966)</li>
+                            <li>Венские конвенции о праве международных договоров</li>
+                            <li>Конвенция ООН по морскому праву</li>
+                            <li>Договор о нераспространении ядерного оружия</li>
+                        </ul>
+                        
+                        <h4><strong>Критические аспекты:</strong></h4>
+                        <p>ООН не является "мировым законодателем", ее роль ограничена согласием государств. Эффективность зависит от политической воли членов. Существует проблема фрагментации МП, споры о соотношении суверенитета и международных обязательств.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 2.5 -->
+            <div class="question-card bg-gray-50 rounded-lg p-6 mb-6">
+                <div class="flex items-start justify-between">
+                    <div class="flex-1">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2 cursor-pointer question-title" onclick="toggleQuestion('q2-5')">
+                            2.5. Развитие дипломатических отношений между Казахстаном и Россией после распада СССР
+                        </h3>
+                    </div>
+                    <div class="flex items-center space-x-2 ml-4">
+                        <button onclick="toggleBookmark('q2-5')" class="bookmark-btn text-gray-400 hover:text-yellow-500">
+                            <i class="far fa-bookmark"></i>
+                        </button>
+                        <button onclick="markAsStudied('q2-5')" class="study-btn text-gray-400 hover:text-green-500">
+                            <i class="far fa-check-circle"></i>
+                        </button>
+                    </div>
+                </div>
+                <div id="q2-5-content" class="question-content mt-4" style="display: block;">
+                    <div class="content-section">
+                        <h4><strong>Исходная точка:</strong></h4>
+                        <p>Казахстан и Россия как правопреемники СССР установили <strong>дипломатические отношения</strong> 22 октября 1992 г. (подписание Протокола об установлении дипотношений).</p>
+                        
+                        <h4><strong>Правовая база:</strong></h4>
+                        <p>Отношения строятся на договорно-правовой базе, включающей сотни документов. Ключевые:</p>
+                        <ul class="list-disc">
+                            <li><strong>Договор о дружбе, сотрудничестве и взаимной помощи (1992 г.):</strong> Базовый политический договор</li>
+                            <li><strong>Договор о правовом статусе граждан (1995 г.):</strong> Регулирует статус соотечественников</li>
+                            <li><strong>Договор о военном сотрудничестве (1994 г.)</strong></li>
+                            <li><strong>Договор о государственной границе (2005 г.):</strong> Демаркировал самую длинную сухопутную границу</li>
+                            <li><strong>Договор о добрососедстве и союзничестве в XXI веке (2013 г.)</strong></li>
+                        </ul>
+                        
+                        <h4><strong>Основные направления сотрудничества:</strong></h4>
+                        <ul class="list-disc">
+                            <li><strong>Политико-дипломатическое:</strong> Стратегическое партнерство, координация в СНГ, ЕАЭС, ОДКБ, ШОС, ООН</li>
+                            <li><strong>Экономическое:</strong> Россия – ключевой торговый партнер. ЕАЭС (с 2015 г.) – основа интеграции</li>
+                            <li><strong>Военно-техническое:</strong> Тесное сотрудничество в рамках ОДКБ, совместная охрана границ</li>
+                            <li><strong>Культурно-гуманитарное:</strong> Сотрудничество в образовании, науке, культуре</li>
+                            <li><strong>Пограничное сотрудничество:</strong> Координация пограничных и таможенных служб</li>
+                        </ul>
+                        
+                        <h4><strong>Вызовы и сложности:</strong></h4>
+                        <ul class="list-disc">
+                            <li><strong>Экономическая асимметрия:</strong> Зависимость Казахстана от российского рынка и транзита</li>
+                            <li><strong>Вопросы идентичности и языка:</strong> Политика казахстанизации</li>
+                            <li><strong>Региональная безопасность:</strong> Угрозы терроризма, экстремизма</li>
+                            <li><strong>Влияние глобальных событий:</strong> Война России в Украине создает вызовы для многовекторности казахстанской политики</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Level 3 -->
+    <div class="mb-12">
+        <div class="level-3 text-white p-6 rounded-t-lg">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h2 class="text-2xl font-bold">Третий уровень</h2>
+                    <p class="opacity-90">Экспертный анализ и специализация</p>
+                </div>
+                <div class="text-3xl font-bold opacity-75">3</div>
+            </div>
+        </div>
+        
+        <div class="bg-white rounded-b-lg p-6 shadow-lg">
+            
+            <!-- Question 3.1 -->
+            <div class="question-card bg-gray-50 rounded-lg p-6 mb-6">
+                <div class="flex items-start justify-between">
+                    <div class="flex-1">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2 cursor-pointer question-title" onclick="toggleQuestion('q3-1')">
+                            3.1. Международно-правовой статус Содружества Независимых Государств (СНГ)
+                        </h3>
+                    </div>
+                    <div class="flex items-center space-x-2 ml-4">
+                        <button onclick="toggleBookmark('q3-1')" class="bookmark-btn text-gray-400 hover:text-yellow-500">
+                            <i class="far fa-bookmark"></i>
+                        </button>
+                        <button onclick="markAsStudied('q3-1')" class="study-btn text-gray-400 hover:text-green-500">
+                            <i class="far fa-check-circle"></i>
+                        </button>
+                    </div>
+                </div>
+                <div id="q3-1-content" class="question-content mt-4" style="display: block;">
+                    <div class="content-section">
+                        <h4><strong>Определение и природа:</strong></h4>
+                        <p>СНГ – это <strong>региональная международная организация</strong>, созданная бывшими республиками СССР для сотрудничества и регулирования отношений после распада Союза. Основана <strong>Соглашением о создании СНГ (Беловежское соглашение, 8 декабря 1991 г.)</strong> и <strong>Уставом СНГ (принят 22 января 1993 г., вступил в силу 22 января 1994 г.)</strong>.</p>
+                        
+                        <h4><strong>Цели (Устав СНГ, Ст. 2):</strong></h4>
+                        <ul class="list-disc">
+                            <li>Осуществление сотрудничества в политической, экономической, экологической, гуманитарной, культурной и иных областях</li>
+                            <li>Всестороннее и сбалансированное экономическое и социальное развитие государств-членов</li>
+                            <li>Обеспечение прав и основных свобод человека</li>
+                            <li>Сотрудничество в обеспечении международного мира и безопасности</li>
+                            <li>Мирное разрешение споров и конфликтов между государствами Содружества</li>
+                        </ul>
+                        
+                        <h4><strong>Правосубъектность (Устав СНГ, Ст. 1):</strong></h4>
+                        <p>СНГ обладает <strong>международной правосубъектностью</strong> и является <strong>субъектом международного права</strong>. Может заключать международные договоры, иметь представительства в других странах и международных организациях.</p>
+                        
+                        <h4><strong>Принципы (Устав СНГ, Ст. 3):</strong></h4>
+                        <ul class="list-disc">
+                            <li>Суверенное равенство государств-членов</li>
+                            <li>Неприменение силы или угрозы силой</li>
+                            <li>Нерушимость границ</li>
+                            <li>Территориальная целостность государств</li>
+                            <li>Мирное урегулирование споров</li>
+                            <li>Невмешательство во внутренние дела</li>
+                            <li>Верховенство международного права в межгосударственных отношениях</li>
+                        </ul>
+                        
+                        <h4><strong>Особенности правовой природы:</strong></h4>
+                        <ul class="list-disc">
+                            <li><strong>"Мягкая" интеграция:</strong> Решения органов СНГ носят рекомендательный характер</li>
+                            <li><strong>Разноскоростная интеграция:</strong> Существуют объединения с более глубокой интеграцией (ОДКБ, ЕАЭС)</li>
+                            <li><strong>Консультативно-координационный характер:</strong> Основная функция – создание площадки для диалога</li>
+                        </ul>
+                        
+                        <h4><strong>Органы:</strong></h4>
+                        <ul class="list-disc">
+                            <li>Совет глав государств (высший орган)</li>
+                            <li>Совет глав правительств</li>
+                            <li>Совет министров иностранных дел</li>
+                            <li>Экономический совет</li>
+                            <li>Межпарламентская ассамблея</li>
+                            <li>Экономический Суд</li>
+                            <li>Исполнительный комитет</li>
+                        </ul>
+                        
+                        <h4><strong>Критические аспекты:</strong></h4>
+                        <p>Дебаты об эффективности СНГ как организации. Критика за "клуб президентов", бюрократизм, необязательность решений. Проблема реализации подписанных соглашений. Является ли СНГ лишь "цивилизованной формой развода" или сохраняет полезные функции?</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 3.2 -->
+            <div class="question-card bg-gray-50 rounded-lg p-6 mb-6">
+                <div class="flex items-start justify-between">
+                    <div class="flex-1">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2 cursor-pointer question-title" onclick="toggleQuestion('q3-2')">
+                            3.2. Понятие и виды субъектов международного права
+                        </h3>
+                    </div>
+                    <div class="flex items-center space-x-2 ml-4">
+                        <button onclick="toggleBookmark('q3-2')" class="bookmark-btn text-gray-400 hover:text-yellow-500">
+                            <i class="far fa-bookmark"></i>
+                        </button>
+                        <button onclick="markAsStudied('q3-2')" class="study-btn text-gray-400 hover:text-green-500">
+                            <i class="far fa-check-circle"></i>
+                        </button>
+                    </div>
+                </div>
+                <div id="q3-2-content" class="question-content mt-4" style="display: block;">
+                    <div class="content-section">
+                        <h4><strong>Понятие:</strong></h4>
+                        <p>Субъект международного права – это <strong>носитель международных прав и обязанностей</strong>, обладающий <strong>международной правосубъектностью</strong>, т.е. способностью участвовать в международных отношениях, регулируемых МП, непосредственно (без посредничества государства) и самостоятельно нести ответственность за нарушение норм МП.</p>
+                        
+                        <h4><strong>Признаки (критерии) субъекта МП:</strong></h4>
+                        <ul class="list-disc">
+                            <li>Способность <strong>самостоятельно участвовать</strong> в международных отношениях</li>
+                            <li>Наличие <strong>международных прав и обязанностей</strong></li>
+                            <li>Способность <strong>непосредственно</strong> осуществлять эти права и обязанности</li>
+                            <li>Обладание <strong>международной правосубъектностью</strong></li>
+                            <li>Способность <strong>нести международно-правовую ответственность</strong></li>
+                        </ul>
+                        
+                        <h4><strong>Виды (категории) субъектов МП:</strong></h4>
+                        
+                        <h5><strong>1. Первичные (основные, суверенные):</strong></h5>
+                        <ul class="list-disc">
+                            <li><strong>Государства:</strong> Главные и универсальные субъекты МП. Обладают полной правосубъектностью в силу своего суверенитета. Правосубъектность возникает в момент признания другими государствами</li>
+                        </ul>
+                        
+                        <h5><strong>2. Производные (вторичные):</strong></h5>
+                        <ul class="list-disc">
+                            <li><strong>Международные межправительственные организации (ММПО):</strong> Обладают функциональной правосубъектностью, необходимой для достижения уставных целей. <em>Примеры: ООН, НАТО, ЕС, СНГ, ОДКБ</em></li>
+                            <li><strong>Государствоподобные образования:</strong> Обладают ограниченной правосубъектностью в силу особого международно-правового статуса. <em>Пример: Святой Престол (Ватикан)</em></li>
+                        </ul>
+                        
+                        <h5><strong>3. Иные образования с элементами правосубъектности (дискуссионные):</strong></h5>
+                        <ul class="list-disc">
+                            <li><strong>Нации и народы, борющиеся за самоопределение:</strong> Признаются субъектами МП в контексте права на самоопределение. <em>Пример: ООП до создания Палестинской автономии</em></li>
+                            <li><strong>Индивиды:</strong> Обладают ограниченной международной правосубъектностью прежде всего в сфере защиты прав человека (могут обращаться в международные суды - ЕСПЧ, МКПП)</li>
+                            <li><strong>Транснациональные корпорации (ТНК):</strong> Не являются общепризнанными субъектами МП. Их деятельность регулируется национальным правом и международными договорами</li>
+                        </ul>
+                        
+                        <h4><strong>Критические аспекты:</strong></h4>
+                        <p>Дискуссии о <strong>расширении круга субъектов МП</strong> (особенно об индивидах и ТНК). Проблема <strong>правосубъектности непризнанных государств</strong>. Различия в <strong>объеме правосубъектности</strong> у разных категорий субъектов. Споры о природе <strong>правосубъектности индивида</strong>.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 3.3 -->
+            <div class="question-card bg-gray-50 rounded-lg p-6 mb-6">
+                <div class="flex items-start justify-between">
+                    <div class="flex-1">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2 cursor-pointer question-title" onclick="toggleQuestion('q3-3')">
+                            3.3. Вклад Казахстана в победе СССР в Великой Отечественной войне
+                        </h3>
+                    </div>
+                    <div class="flex items-center space-x-2 ml-4">
+                        <button onclick="toggleBookmark('q3-3')" class="bookmark-btn text-gray-400 hover:text-yellow-500">
+                            <i class="far fa-bookmark"></i>
+                        </button>
+                        <button onclick="markAsStudied('q3-3')" class="study-btn text-gray-400 hover:text-green-500">
+                            <i class="far fa-check-circle"></i>
+                        </button>
+                    </div>
+                </div>
+                <div id="q3-3-content" class="question-content mt-4" style="display: block;">
+                    <div class="content-section">
+                        <h4><strong>Контекст:</strong></h4>
+                        <p>Казахская ССР, как неотъемлемая часть СССР, внесла значительный вклад в общую Победу над нацизмом.</p>
+                        
+                        <h4><strong>Мобилизация людских ресурсов:</strong></h4>
+                        <ul class="list-disc">
+                            <li>На фронт было призвано <strong>свыше 1,2 миллиона казахстанцев</strong> (около 20% населения республики)</li>
+                            <li>Из них <strong>более 600 тысяч погибли</strong></li>
+                            <li>Сформировано <strong>12 стрелковых и 4 кавалерийские дивизии, 7 стрелковых бригад</strong></li>
+                        </ul>
+                        
+                        <h4><strong>Героизм на фронте:</strong></h4>
+                        <ul class="list-disc">
+                            <li>Более <strong>500 казахстанцев</strong> стали Героями Советского Союза</li>
+                            <li>Около <strong>110</strong> – полными кавалерами ордена Славы</li>
+                            <li>Легендарные имена:
+                                <ul class="list-disc ml-4 mt-2">
+                                    <li><strong>Талгат Бигельдинов</strong> (летчик-штурмовик, дважды Герой Советского Союза)</li>
+                                    <li><strong>Алия Молдагулова</strong>, <strong>Маншук Маметова</strong> (пулеметчицы, Герои Советского Союза, посмертно)</li>
+                                    <li><strong>Бауыржан Момышулы</strong> (герой битвы за Москву, Панфиловец)</li>
+                                </ul>
+                            </li>
+                        </ul>
+                        
+                        <h4><strong>Трудовой подвиг в тылу:</strong></h4>
+                        <p>Казахстан стал важнейшим <strong>арсеналом и тыловой базой</strong>:</p>
+                        <ul class="list-disc">
+                            <li><strong>Эвакуация:</strong> Размещено <strong>около 150 заводов и фабрик</strong> из прифронтовой зоны</li>
+                            <li><strong>Промышленность:</strong> Налажено производство вооружения, боеприпасов, обмундирования. Резко выросла добыча угля (Караганда), нефти (Эмба), цветных металлов</li>
+                            <li><strong>Сельское хозяйство:</strong> Республика стала одним из главных поставщиков хлеба, мяса, шерсти для фронта и тыла</li>
+                        </ul>
+                        
+                        <h4><strong>Прием эвакуированных и раненых:</strong></h4>
+                        <p>Казахстан принял <strong>сотни тысяч эвакуированных граждан</strong> (включая детей из блокадного Ленинграда) и <strong>множество госпиталей</strong>.</p>
+                        
+                        <h4><strong>Значение:</strong></h4>
+                        <p>Вклад Казахстана был <strong>масштабным и разносторонним</strong>. Республика понесла огромные людские потери и напрягла все силы для обеспечения фронта и тыла. Подвиг казахстанцев на фронте и в тылу – неотъемлемая часть истории Великой Победы СССР.</p>
+                        
+                        <h4><strong>Критические аспекты:</strong></h4>
+                        <p>Современная историография Казахстана подчеркивает вклад именно казахстанцев в Победу, рассматривая его как важный элемент национальной идентичности. Изучаются как героизм, так и тяготы военного времени (голод, репрессии, депортации народов в Казахстан).</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 3.4 -->
+            <div class="question-card bg-gray-50 rounded-lg p-6 mb-6">
+                <div class="flex items-start justify-between">
+                    <div class="flex-1">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2 cursor-pointer question-title" onclick="toggleQuestion('q3-4')">
+                            3.4. Роль СССР в формировании ООН
+                        </h3>
+                    </div>
+                    <div class="flex items-center space-x-2 ml-4">
+                        <button onclick="toggleBookmark('q3-4')" class="bookmark-btn text-gray-400 hover:text-yellow-500">
+                            <i class="far fa-bookmark"></i>
+                        </button>
+                        <button onclick="markAsStudied('q3-4')" class="study-btn text-gray-400 hover:text-green-500">
+                            <i class="far fa-check-circle"></i>
+                        </button>
+                    </div>
+                </div>
+                <div id="q3-4-content" class="question-content mt-4" style="display: block;">
+                    <div class="content-section">
+                        <h4><strong>Ключевая роль на всех этапах:</strong></h4>
+                        
+                        <h5><strong>Инициатива и Декларация Объединенных Наций (1942 г.):</strong></h5>
+                        <p>СССР был в числе первых 26 государств, подписавших Декларацию в Вашингтоне, где впервые официально употреблен термин "Объединенные Нации".</p>
+                        
+                        <h5><strong>Конференции по разработке структуры:</strong></h5>
+                        <ul class="list-disc">
+                            <li><strong>Московская конференция министров иностранных дел (1943 г.):</strong> Принята "Декларация четырех государств по вопросу о всеобщей безопасности" (СССР, США, Великобритания, Китай)</li>
+                            <li><strong>Думбартон-Окс (1944 г.):</strong> СССР активно участвовал в выработке конкретных предложений по структуре и функциям будущей ООН. Согласованы структура главных органов, принцип единогласия постоянных членов СБ (право вето)</li>
+                            <li><strong>Ялтинская конференция (1945 г.):</strong> Лидеры "Большой тройки" окончательно согласовали принцип вето в СБ</li>
+                        </ul>
+                        
+                        <h5><strong>Конференция в Сан-Франциско (1945 г.):</strong></h5>
+                        <p>Советская делегация (во главе с Молотовым) была одной из самых активных. СССР:</p>
+                        <ul class="list-disc">
+                            <li>Настаивал на <strong>суверенном равенстве</strong> государств</li>
+                            <li>Подчеркивал важность принципа <strong>невмешательства во внутренние дела</strong></li>
+                            <li>Выступал за <strong>право на самоопределение народов</strong></li>
+                            <li>Добивался закрепления <strong>основных целей ООН в Уставе</strong></li>
+                            <li>Внес предложения по <strong>международному сотрудничеству</strong> в экономической и социальной сферах</li>
+                        </ul>
+                        
+                        <h5><strong>Подписание и ратификация Устава ООН:</strong></h5>
+                        <p>СССР подписал Устав ООН 26 июня 1945 г. и ратифицировал его 20 августа 1945 г., став одним из <strong>государств-основателей</strong> и <strong>постоянным членом Совета Безопасности</strong>.</p>
+                        
+                        <h4><strong>Значение:</strong></h4>
+                        <p>СССР был <strong>незаменимым участником</strong> и <strong>одним из главных архитекторов</strong> ООН. Его вклад решающим образом определил ключевые черты организации:</p>
+                        <ul class="list-disc">
+                            <li><strong>Центральная роль СБ:</strong> С сильными полномочиями в сфере безопасности</li>
+                            <li><strong>Принцип единогласия постоянных членов (вето):</strong> Как гарантия интересов великих держав</li>
+                            <li><strong>Закрепление основополагающих принципов МП:</strong> Суверенитет, невмешательство, самоопределение, неприменение силы</li>
+                        </ul>
+                        
+                        <h4><strong>Критические аспекты:</strong></h4>
+                        <p>Противоречивость роли СССР: с одной стороны – активный создатель системы коллективной безопасности, с другой – использование права вето для защиты своих интересов в период холодной войны. Соответствие идеалов Устава ООН внутренней политике СССР.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question 3.5 -->
+            <div class="question-card bg-gray-50 rounded-lg p-6 mb-6">
+                <div class="flex items-start justify-between">
+                    <div class="flex-1">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2 cursor-pointer question-title" onclick="toggleQuestion('q3-5')">
+                            3.5. Организация Договора о коллективной безопасности (ОДКБ) и её роль в международной безопасности
+                        </h3>
+                    </div>
+                    <div class="flex items-center space-x-2 ml-4">
+                        <button onclick="toggleBookmark('q3-5')" class="bookmark-btn text-gray-400 hover:text-yellow-500">
+                            <i class="far fa-bookmark"></i>
+                        </button>
+                        <button onclick="markAsStudied('q3-5')" class="study-btn text-gray-400 hover:text-green-500">
+                            <i class="far fa-check-circle"></i>
+                        </button>
+                    </div>
+                </div>
+                <div id="q3-5-content" class="question-content mt-4" style="display: block;">
+                    <div class="content-section">
+                        <h4><strong>Правовая основа и статус:</strong></h4>
+                        <p>ОДКБ – <strong>региональная международная организация безопасности</strong>, созданная на основе <strong>Договора о коллективной безопасности (ДКБ) 1992 г.</strong> (Ташкентский договор). Устав ОДКБ принят в 2002 г., зарегистрирован в ООН в 2004 г. Обладает <strong>международной правосубъектностью</strong>.</p>
+                        
+                        <h4><strong>Члены:</strong></h4>
+                        <p>Армения, Беларусь, Казахстан, Кыргызстан, Россия, Таджикистан.</p>
+                        
+                        <h4><strong>Цели (Устав ОДКБ, Ст. 3):</strong></h4>
+                        <ul class="list-disc">
+                            <li>Укрепление мира, международной и региональной безопасности и стабильности</li>
+                            <li>Защита на коллективной основе независимости, территориальной целостности и суверенитета государств-членов</li>
+                            <li>Приоритет политических средств при обеспечении коллективной безопасности</li>
+                            <li>Совершенствование механизмов совместного противодействия вызовам и угрозам безопасности</li>
+                        </ul>
+                        
+                        <h4><strong>Принципы (Устав ОДКБ, Ст. 4):</strong></h4>
+                        <ul class="list-disc">
+                            <li>Приоритет политических средств</li>
+                            <li>Солидарность</li>
+                            <li>Неделимость безопасности</li>
+                            <li>Взаимное уважение суверенитета, независимости и территориальной целостности</li>
+                            <li>Невмешательство во внутренние дела</li>
+                            <li>Равенство прав и обязательств</li>
+                        </ul>
+                        
+                        <h4><strong>Ключевые механизмы и направления деятельности:</strong></h4>
+                        <ul class="list-disc">
+                            <li><strong>Коллективная оборона (Ст. 4 ДКБ):</strong> Агрессия против одного государства-члена рассматривается как агрессия против всех</li>
+                            <li><strong>Противодействие нетрадиционным угрозам:</strong> Терроризм и экстремизм (КСОР), нелегальная миграция, наркотрафик, информационная безопасность</li>
+                            <li><strong>Военное сотрудничество:</strong> Совместные учения, оперативная и боевая подготовка, создание коллективных сил (КСБР ЦАР)</li>
+                            <li><strong>Политико-дипломатическая координация:</strong> Согласование позиций по международной безопасности</li>
+                            <li><strong>Военно-техническое сотрудничество:</strong> Поставки вооружений и техники по льготным ценам</li>
+                        </ul>
+                        
+                        <h4><strong>Роль в международной безопасности:</strong></h4>
+                        <ul class="list-disc">
+                            <li><strong>Стабилизатор в регионе:</strong> Важный фактор стабильности в Центральной Азии и на постсоветском пространстве</li>
+                            <li><strong>Инструмент сдерживания:</strong> Призвана предотвращать агрессию и конфликты против своих членов</li>
+                            <li><strong>Платформа для сотрудничества:</strong> Координация действий против общих нетрадиционных угроз</li>
+                            <li><strong>Региональный партнер ООН:</strong> ОДКБ имеет статус наблюдателя в ГА ООН</li>
+                        </ul>
+                        
+                        <h4><strong>Критические аспекты:</strong></h4>
+                        <ul class="list-disc">
+                            <li><strong>Эффективность</strong> и <strong>реальная боеспособность</strong> коллективных сил</li>
+                            <li><strong>Политическая воля</strong> членов к применению Ст. 4 ДКБ (ввод войск)</li>
+                            <li><strong>Доминирование России</strong> в организации и ее использование для продвижения своих интересов</li>
+                            <li><strong>Ограниченность участия</strong> (отсутствие Узбекистана, выход Грузии и Азербайджана)</li>
+                            <li>Способность реагировать на <strong>внутренние конфликты</strong> в странах-членах</li>
+                            <li>Влияние <strong>войны России в Украине</strong> на единство и восприятие ОДКБ</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<div class="bg-gray-800 text-white py-8 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h3 class="text-lg font-semibold mb-4">Источники и литература</h3>
+        <div class="text-sm text-gray-300">
+            <p>• Марченко М.Н., Дерябина Е.М. Основы права</p>
+            <p>• Айдарбаев С.Ж., Шумилов В.М. Международное публичное право</p>
+            <p>• Ибраева А.С. и др. Основы права для 10 кл.</p>
+            <p>• Устав ООН, Устав СНГ, Устав ОДКБ</p>
+        </div>
+        <div class="mt-6 text-xs text-gray-400">
+            <p>Разработано для максимально эффективного изучения экзаменационного материала</p>
+        </div>
+    </div>
+</div>
+
+<script>
+// Progress tracking
+let studiedQuestions = JSON.parse(localStorage.getItem('studiedQuestions') || '[]');
+let bookmarkedQuestions = JSON.parse(localStorage.getItem('bookmarkedQuestions') || '[]');
+
+// Initialize UI
+document.addEventListener('DOMContentLoaded', function() {
+    updateProgress();
+    loadBookmarks();
+    loadStudiedQuestions();
+    
+    // Search functionality
+    document.getElementById('searchInput').addEventListener('input', function() {
+        const searchTerm = this.value.toLowerCase();
+        const questionCards = document.querySelectorAll('.question-card');
+        
+        questionCards.forEach(card => {
+            const content = card.textContent.toLowerCase();
+            if (content.includes(searchTerm) || searchTerm === '') {
+                card.style.display = 'block';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    });
+});
+
+function toggleQuestion(questionId) {
+    // For PDF export, we want all content visible, so we don't actually toggle
+    return; // Comment this out if you want collapsible behavior
+    
+    const content = document.getElementById(questionId + '-content');
+    if (content.style.display === 'none') {
+        content.style.display = 'block';
+    } else {
+        content.style.display = 'none';
+    }
+}
+
+function markAsStudied(questionId) {
+    const button = event.target.closest('.study-btn');
+    const icon = button.querySelector('i');
+    
+    if (studiedQuestions.includes(questionId)) {
+        studiedQuestions = studiedQuestions.filter(id => id !== questionId);
+        icon.className = 'far fa-check-circle';
+        button.classList.remove('text-green-500');
+        button.classList.add('text-gray-400');
+    } else {
+        studiedQuestions.push(questionId);
+        icon.className = 'fas fa-check-circle';
+        button.classList.remove('text-gray-400');
+        button.classList.add('text-green-500');
+    }
+    
+    localStorage.setItem('studiedQuestions', JSON.stringify(studiedQuestions));
+    updateProgress();
+}
+
+function toggleBookmark(questionId) {
+    const button = event.target.closest('.bookmark-btn');
+    const icon = button.querySelector('i');
+    
+    if (bookmarkedQuestions.includes(questionId)) {
+        bookmarkedQuestions = bookmarkedQuestions.filter(id => id !== questionId);
+        icon.className = 'far fa-bookmark';
+        button.classList.remove('bookmark-active');
+    } else {
+        bookmarkedQuestions.push(questionId);
+        icon.className = 'fas fa-bookmark';
+        button.classList.add('bookmark-active');
+    }
+    
+    localStorage.setItem('bookmarkedQuestions', JSON.stringify(bookmarkedQuestions));
+}
+
+function updateProgress() {
+    const totalQuestions = 15;
+    const studiedCount = studiedQuestions.length;
+    const percentage = (studiedCount / totalQuestions) * 100;
+    
+    document.getElementById('progressBar').style.width = percentage + '%';
+    document.getElementById('progressText').textContent = studiedCount + '/' + totalQuestions;
+}
+
+function loadBookmarks() {
+    bookmarkedQuestions.forEach(questionId => {
+        const button = document.querySelector(`button[onclick="toggleBookmark('${questionId}')"]`);
+        if (button) {
+            const icon = button.querySelector('i');
+            icon.className = 'fas fa-bookmark';
+            button.classList.add('bookmark-active');
+        }
+    });
+}
+
+function loadStudiedQuestions() {
+    studiedQuestions.forEach(questionId => {
+        const button = document.querySelector(`button[onclick="markAsStudied('${questionId}')"]`);
+        if (button) {
+            const icon = button.querySelector('i');
+            icon.className = 'fas fa-check-circle';
+            button.classList.remove('text-gray-400');
+            button.classList.add('text-green-500');
+        }
+    });
+}
+</script>
+
+</body>
+</html>
