@@ -12,12 +12,47 @@
         .question-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.15); }
         .level-header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
         .level-2 { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
-        .level-3 { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+                    .level-3 { 
+                background: linear-gradient(135deg, #4c1d95 0%, #3730a3 100%); 
+                text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+            }
         .progress-bar { transition: width 0.3s ease; }
         .bookmark-active { color: #f59e0b; }
-        .content-section h4 { color: #1f2937; font-weight: 600; margin-top: 1rem; }
-        .content-section ul { padding-left: 1.5rem; }
-        .content-section li { margin-bottom: 0.5rem; }
+        .content-section h4 { color: #1f2937; font-weight: 600; margin-block-start: 1rem; }
+        .content-section ul { padding-inline-start: 1.5rem; }
+        .content-section li { margin-block-end: 0.5rem; }
+        
+        /* Smooth scrolling */
+        html { scroll-behavior: smooth; }
+        
+        /* Navigation link hover effects */
+        .nav-link { transition: all 0.3s ease; }
+        .nav-link:hover { transform: translateY(-2px); }
+        
+        /* Active question highlighting */
+        .question-card.active { 
+            border: 2px solid #3b82f6; 
+            box-shadow: 0 4px 20px rgba(59, 130, 246, 0.2); 
+        }
+        
+        /* Back to top button */
+        .back-to-top {
+            position: fixed;
+            inset-block-end: 20px;
+            inset-inline-end: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            inline-size: 50px;
+            block-size: 50px;
+            cursor: pointer;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 1000;
+        }
+        .back-to-top.visible { opacity: 1; }
+        
         @media print {
             .no-print { display: none; }
             .question-content { display: block !important; }
@@ -43,9 +78,128 @@
                 <div class="text-center">
                     <div class="text-sm text-gray-600">Прогресс</div>
                     <div class="w-24 bg-gray-200 rounded-full h-2 mt-1">
-                        <div id="progressBar" class="progress-bar bg-green-500 h-2 rounded-full" style="width: 0%"></div>
+                        <div id="progressBar" class="progress-bar bg-green-500 h-2 rounded-full" style="inline-size: 0%"></div>
                     </div>
                     <div id="progressText" class="text-xs text-gray-500 mt-1">0/15</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Navigation Table of Contents -->
+<div class="bg-white shadow-lg mb-8 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <h2 class="text-2xl font-bold text-gray-900 mb-6 text-center">Навигация по вопросам</h2>
+        
+        <!-- Level 1 Navigation -->
+        <div class="mb-8">
+            <h3 class="text-lg font-semibold text-gray-800 mb-4 flex items-center">
+                <span class="bg-gradient-to-r from-blue-500 to-purple-600 text-white px-3 py-1 rounded-full text-sm mr-3">Уровень 1</span>
+                Базовые понятия и концепции
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <a href="#q1-1" class="nav-link block p-4 bg-gray-50 rounded-lg hover:bg-blue-50 transition-colors border-l-4 border-blue-500">
+                    <div class="font-medium text-gray-900">1.1. Феодализм как форма общественного устройства</div>
+                    <div class="text-sm text-gray-600 mt-1">Базовые признаки и характеристики</div>
+                </a>
+                <a href="#q1-2" class="nav-link block p-4 bg-gray-50 rounded-lg hover:bg-blue-50 transition-colors border-l-4 border-blue-500">
+                    <div class="font-medium text-gray-900">1.2. Капитализм и его основные признаки</div>
+                    <div class="text-sm text-gray-600 mt-1">Модели и типы капитализма</div>
+                </a>
+                <a href="#q1-3" class="nav-link block p-4 bg-gray-50 rounded-lg hover:bg-blue-50 transition-colors border-l-4 border-blue-500">
+                    <div class="font-medium text-gray-900">1.3. Коммунизм как идеология и общественный строй</div>
+                    <div class="text-sm text-gray-600 mt-1">Теория и практика</div>
+                </a>
+                <a href="#q1-4" class="nav-link block p-4 bg-gray-50 rounded-lg hover:bg-blue-50 transition-colors border-l-4 border-blue-500">
+                    <div class="font-medium text-gray-900">1.4. Организация Объединенных Наций</div>
+                    <div class="text-sm text-gray-600 mt-1">Цели, структура и значение</div>
+                </a>
+                <a href="#q1-5" class="nav-link block p-4 bg-gray-50 rounded-lg hover:bg-blue-50 transition-colors border-l-4 border-blue-500">
+                    <div class="font-medium text-gray-900">1.5. Международное признание СССР</div>
+                    <div class="text-sm text-gray-600 mt-1">После Великой Октябрьской Революции</div>
+                </a>
+            </div>
+        </div>
+
+        <!-- Level 2 Navigation -->
+        <div class="mb-8">
+            <h3 class="text-lg font-semibold text-gray-800 mb-4 flex items-center">
+                <span class="bg-gradient-to-r from-pink-500 to-red-500 text-white px-3 py-1 rounded-full text-sm mr-3">Уровень 2</span>
+                Углубленный анализ и связи
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <a href="#q2-1" class="nav-link block p-4 bg-gray-50 rounded-lg hover:bg-pink-50 transition-colors border-l-4 border-pink-500">
+                    <div class="font-medium text-gray-900">2.1. Россия как государство-основатель ООН</div>
+                    <div class="text-sm text-gray-600 mt-1">Правопреемство и роль</div>
+                </a>
+                <a href="#q2-2" class="nav-link block p-4 bg-gray-50 rounded-lg hover:bg-pink-50 transition-colors border-l-4 border-pink-500">
+                    <div class="font-medium text-gray-900">2.2. Противостояние СССР и США</div>
+                    <div class="text-sm text-gray-600 mt-1">Период холодной войны</div>
+                </a>
+                <a href="#q2-3" class="nav-link block p-4 bg-gray-50 rounded-lg hover:bg-pink-50 transition-colors border-l-4 border-pink-500">
+                    <div class="font-medium text-gray-900">2.3. Демократические реформы в СССР</div>
+                    <div class="text-sm text-gray-600 mt-1">"Перестройка" конца 1980-х</div>
+                </a>
+                <a href="#q2-4" class="nav-link block p-4 bg-gray-50 rounded-lg hover:bg-pink-50 transition-colors border-l-4 border-pink-500">
+                    <div class="font-medium text-gray-900">2.4. Роль ООН в формировании МП</div>
+                    <div class="text-sm text-gray-600 mt-1">Современное международное право</div>
+                </a>
+                <a href="#q2-5" class="nav-link block p-4 bg-gray-50 rounded-lg hover:bg-pink-50 transition-colors border-l-4 border-pink-500">
+                    <div class="font-medium text-gray-900">2.5. Дипломатические отношения Казахстана и России</div>
+                    <div class="text-sm text-gray-600 mt-1">После распада СССР</div>
+                </a>
+            </div>
+        </div>
+
+        <!-- Level 3 Navigation -->
+        <div class="mb-8">
+            <h3 class="text-lg font-semibold text-gray-800 mb-4 flex items-center">
+                <span class="bg-gradient-to-r from-purple-500 to-violet-600 text-white px-3 py-1 rounded-full text-sm mr-3">Уровень 3</span>
+                Экспертный анализ и специализация
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <a href="#q3-1" class="nav-link block p-4 bg-gray-50 rounded-lg hover:bg-purple-50 transition-colors border-l-4 border-purple-500">
+                    <div class="font-medium text-gray-900">3.1. Международно-правовой статус Содружества Независимых Государств (СНГ)</div>
+                    <div class="text-sm text-gray-600 mt-1">Правосубъектность и принципы</div>
+                </a>
+                <a href="#q3-2" class="nav-link block p-4 bg-gray-50 rounded-lg hover:bg-purple-50 transition-colors border-l-4 border-purple-500">
+                    <div class="font-medium text-gray-900">3.2. Понятие и виды субъектов МП</div>
+                    <div class="text-sm text-gray-600 mt-1">Классификация и характеристики</div>
+                </a>
+                <a href="#q3-3" class="nav-link block p-4 bg-gray-50 rounded-lg hover:bg-purple-50 transition-colors border-l-4 border-purple-500">
+                    <div class="font-medium text-gray-900">3.3. Вклад Казахстана в победу СССР</div>
+                    <div class="text-sm text-gray-600 mt-1">В Великой Отечественной войне</div>
+                </a>
+                <a href="#q3-4" class="nav-link block p-4 bg-gray-50 rounded-lg hover:bg-purple-50 transition-colors border-l-4 border-purple-500">
+                    <div class="font-medium text-gray-900">3.4. Роль СССР в формировании ООН</div>
+                    <div class="text-sm text-gray-600 mt-1">Ключевой архитектор организации</div>
+                </a>
+                <a href="#q3-5" class="nav-link block p-4 bg-gray-50 rounded-lg hover:bg-purple-50 transition-colors border-l-4 border-purple-500">
+                    <div class="font-medium text-gray-900">3.5. ОДКБ и её роль в международной безопасности</div>
+                    <div class="text-sm text-gray-600 mt-1">Коллективная безопасность</div>
+                </a>
+            </div>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="bg-gradient-to-r from-gray-100 to-gray-200 rounded-lg p-6 mt-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 text-center">
+                <div>
+                    <div class="text-2xl font-bold text-gray-800">15</div>
+                    <div class="text-sm text-gray-600">Всего вопросов</div>
+                </div>
+                <div>
+                    <div class="text-2xl font-bold text-blue-600">5</div>
+                    <div class="text-sm text-gray-600">Уровень 1</div>
+                </div>
+                <div>
+                    <div class="text-2xl font-bold text-pink-600">5</div>
+                    <div class="text-sm text-gray-600">Уровень 2</div>
+                </div>
+                <div>
+                    <div class="text-2xl font-bold text-cyan-600">5</div>
+                    <div class="text-sm text-gray-600">Уровень 3</div>
                 </div>
             </div>
         </div>
@@ -70,7 +224,7 @@
         <div class="bg-white rounded-b-lg p-6 shadow-lg">
             
             <!-- Question 1.1 -->
-            <div class="question-card bg-gray-50 rounded-lg p-6 mb-6">
+            <div id="q1-1" class="question-card bg-gray-50 rounded-lg p-6 mb-6">
                 <div class="flex items-start justify-between">
                     <div class="flex-1">
                         <h3 class="text-xl font-semibold text-gray-800 mb-2 cursor-pointer question-title" onclick="toggleQuestion('q1-1')">
@@ -107,7 +261,7 @@
             </div>
 
           <!-- Question 1.2 -->
-<div class="question-card bg-gray-50 rounded-lg p-6 mb-6">
+<div id="q1-2" class="question-card bg-gray-50 rounded-lg p-6 mb-6">
     <div class="flex items-start justify-between">
         <div class="flex-1">
             <h3 class="text-xl font-semibold text-gray-800 mb-2 cursor-pointer question-title" onclick="toggleQuestion('q1-2')">
@@ -221,7 +375,7 @@
     </div>
 </div>
             <!-- Question 1.3 -->
-            <div class="question-card bg-gray-50 rounded-lg p-6 mb-6">
+            <div id="q1-3" class="question-card bg-gray-50 rounded-lg p-6 mb-6">
                 <div class="flex items-start justify-between">
                     <div class="flex-1">
                         <h3 class="text-xl font-semibold text-gray-800 mb-2 cursor-pointer question-title" onclick="toggleQuestion('q1-3')">
@@ -260,7 +414,7 @@
             </div>
 
             <!-- Question 1.4 -->
-            <div class="question-card bg-gray-50 rounded-lg p-6 mb-6">
+            <div id="q1-4" class="question-card bg-gray-50 rounded-lg p-6 mb-6">
                 <div class="flex items-start justify-between">
                     <div class="flex-1">
                         <h3 class="text-xl font-semibold text-gray-800 mb-2 cursor-pointer question-title" onclick="toggleQuestion('q1-4')">
@@ -310,7 +464,7 @@
             </div>
 
             <!-- Question 1.5 -->
-            <div class="question-card bg-gray-50 rounded-lg p-6 mb-6">
+            <div id="q1-5" class="question-card bg-gray-50 rounded-lg p-6 mb-6">
                 <div class="flex items-start justify-between">
                     <div class="flex-1">
                         <h3 class="text-xl font-semibold text-gray-800 mb-2 cursor-pointer question-title" onclick="toggleQuestion('q1-5')">
@@ -370,7 +524,7 @@
         <div class="bg-white rounded-b-lg p-6 shadow-lg">
             
             <!-- Question 2.1 -->
-            <div class="question-card bg-gray-50 rounded-lg p-6 mb-6">
+            <div id="q2-1" class="question-card bg-gray-50 rounded-lg p-6 mb-6">
                 <div class="flex items-start justify-between">
                     <div class="flex-1">
                         <h3 class="text-xl font-semibold text-gray-800 mb-2 cursor-pointer question-title" onclick="toggleQuestion('q2-1')">
@@ -412,7 +566,7 @@
             </div>
 
             <!-- Question 2.2 -->
-            <div class="question-card bg-gray-50 rounded-lg p-6 mb-6">
+            <div id="q2-2" class="question-card bg-gray-50 rounded-lg p-6 mb-6">
                 <div class="flex items-start justify-between">
                     <div class="flex-1">
                         <h3 class="text-xl font-semibold text-gray-800 mb-2 cursor-pointer question-title" onclick="toggleQuestion('q2-2')">
@@ -465,7 +619,7 @@
             </div>
 
             <!-- Question 2.3 -->
-            <div class="question-card bg-gray-50 rounded-lg p-6 mb-6">
+            <div id="q2-3" class="question-card bg-gray-50 rounded-lg p-6 mb-6">
                 <div class="flex items-start justify-between">
                     <div class="flex-1">
                         <h3 class="text-xl font-semibold text-gray-800 mb-2 cursor-pointer question-title" onclick="toggleQuestion('q2-3')">
@@ -516,7 +670,7 @@
             </div>
 
             <!-- Question 2.4 -->
-            <div class="question-card bg-gray-50 rounded-lg p-6 mb-6">
+            <div id="q2-4" class="question-card bg-gray-50 rounded-lg p-6 mb-6">
                 <div class="flex items-start justify-between">
                     <div class="flex-1">
                         <h3 class="text-xl font-semibold text-gray-800 mb-2 cursor-pointer question-title" onclick="toggleQuestion('q2-4')">
@@ -569,7 +723,7 @@
             </div>
 
             <!-- Question 2.5 -->
-            <div class="question-card bg-gray-50 rounded-lg p-6 mb-6">
+            <div id="q2-5" class="question-card bg-gray-50 rounded-lg p-6 mb-6">
                 <div class="flex items-start justify-between">
                     <div class="flex-1">
                         <h3 class="text-xl font-semibold text-gray-800 mb-2 cursor-pointer question-title" onclick="toggleQuestion('q2-5')">
@@ -637,7 +791,7 @@
         <div class="bg-white rounded-b-lg p-6 shadow-lg">
             
             <!-- Question 3.1 -->
-            <div class="question-card bg-gray-50 rounded-lg p-6 mb-6">
+            <div id="q3-1" class="question-card bg-gray-50 rounded-lg p-6 mb-6">
                 <div class="flex items-start justify-between">
                     <div class="flex-1">
                         <h3 class="text-xl font-semibold text-gray-800 mb-2 cursor-pointer question-title" onclick="toggleQuestion('q3-1')">
@@ -706,7 +860,7 @@
             </div>
 
             <!-- Question 3.2 -->
-            <div class="question-card bg-gray-50 rounded-lg p-6 mb-6">
+            <div id="q3-2" class="question-card bg-gray-50 rounded-lg p-6 mb-6">
                 <div class="flex items-start justify-between">
                     <div class="flex-1">
                         <h3 class="text-xl font-semibold text-gray-800 mb-2 cursor-pointer question-title" onclick="toggleQuestion('q3-2')">
@@ -763,7 +917,7 @@
             </div>
 
             <!-- Question 3.3 -->
-            <div class="question-card bg-gray-50 rounded-lg p-6 mb-6">
+            <div id="q3-3" class="question-card bg-gray-50 rounded-lg p-6 mb-6">
                 <div class="flex items-start justify-between">
                     <div class="flex-1">
                         <h3 class="text-xl font-semibold text-gray-800 mb-2 cursor-pointer question-title" onclick="toggleQuestion('q3-3')">
@@ -825,7 +979,7 @@
             </div>
 
             <!-- Question 3.4 -->
-            <div class="question-card bg-gray-50 rounded-lg p-6 mb-6">
+            <div id="q3-4" class="question-card bg-gray-50 rounded-lg p-6 mb-6">
                 <div class="flex items-start justify-between">
                     <div class="flex-1">
                         <h3 class="text-xl font-semibold text-gray-800 mb-2 cursor-pointer question-title" onclick="toggleQuestion('q3-4')">
@@ -883,7 +1037,7 @@
             </div>
 
             <!-- Question 3.5 -->
-            <div class="question-card bg-gray-50 rounded-lg p-6 mb-6">
+            <div id="q3-5" class="question-card bg-gray-50 rounded-lg p-6 mb-6">
                 <div class="flex items-start justify-between">
                     <div class="flex-1">
                         <h3 class="text-xl font-semibold text-gray-800 mb-2 cursor-pointer question-title" onclick="toggleQuestion('q3-5')">
@@ -974,6 +1128,11 @@
     </div>
 </div>
 
+<!-- Back to Top Button -->
+<button class="back-to-top no-print" onclick="scrollToTop()" title="Наверх">
+    <i class="fas fa-arrow-up"></i>
+</button>
+
 <script>
 // Progress tracking
 let studiedQuestions = JSON.parse(localStorage.getItem('studiedQuestions') || '[]');
@@ -984,6 +1143,8 @@ document.addEventListener('DOMContentLoaded', function() {
     updateProgress();
     loadBookmarks();
     loadStudiedQuestions();
+    setupNavigation();
+    setupBackToTop();
     
     // Search functionality
     document.getElementById('searchInput').addEventListener('input', function() {
@@ -1000,6 +1161,60 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 });
+
+// Navigation setup
+function setupNavigation() {
+    // Add click handlers to navigation links
+    const navLinks = document.querySelectorAll('a[href^="#q"]');
+    navLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href').substring(1);
+            const targetElement = document.getElementById(targetId);
+            
+            if (targetElement) {
+                // Remove active class from all questions
+                document.querySelectorAll('.question-card').forEach(card => {
+                    card.classList.remove('active');
+                });
+                
+                // Add active class to target question
+                targetElement.classList.add('active');
+                
+                // Smooth scroll to target
+                targetElement.scrollIntoView({ 
+                    behavior: 'smooth', 
+                    block: 'start' 
+                });
+                
+                // Remove active class after 3 seconds
+                setTimeout(() => {
+                    targetElement.classList.remove('active');
+                }, 3000);
+            }
+        });
+    });
+}
+
+// Back to top functionality
+function setupBackToTop() {
+    const backToTopButton = document.querySelector('.back-to-top');
+    
+    window.addEventListener('scroll', function() {
+        if (window.pageYOffset > 300) {
+            backToTopButton.classList.add('visible');
+        } else {
+            backToTopButton.classList.remove('visible');
+        }
+    });
+}
+
+function scrollToTop() {
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
+}
 
 function toggleQuestion(questionId) {
     // For PDF export, we want all content visible, so we don't actually toggle
